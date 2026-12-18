@@ -1,0 +1,18 @@
+{
+  "bundler": "vite",
+  "projectName": "mmo",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "bun",
+  "includeExamples": false,
+  "tailwind": false,
+  "projectPreset": "blank",
+  "routerOnly": false,
+  "addOnOptions": {},
+  "git": true,
+  "install": true,
+  "intent": false,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": []
+}
