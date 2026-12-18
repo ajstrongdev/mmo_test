@@ -6,6 +6,9 @@ import { MOUSE } from "three";
 import { Physics, RigidBody } from "@react-three/rapier";
 import { Suspense } from "react";
 import { HUD } from "#/components/hud/HUD";
+import { useEffect } from "react";
+import { connectToGameServer, disconnect } from "@/game_server/connection";
+import { OtherPlayers } from "@/components/game/OtherPlayers";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -22,6 +25,12 @@ const keyMap = [
 ];
 
 function Game() {
+  useEffect(() => {
+    connectToGameServer();
+
+    return () => disconnect();
+  }, []);
+
   return (
     <div style={{ width: "100vw", height: "100dvh" }}>
       <KeyboardControls map={keyMap}>
@@ -64,6 +73,7 @@ function Game() {
               />
 
               <PlayerController />
+              <OtherPlayers />
 
               <OrbitControls
                 makeDefault

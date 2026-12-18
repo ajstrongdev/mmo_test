@@ -10,6 +10,7 @@ import {
   type RapierRigidBody,
   type RapierCollider,
 } from "@react-three/rapier";
+import { sendMovement } from "@/game_server/connection";
 
 const movementSpeed = 5;
 const sprintSpeed = 10;
@@ -43,6 +44,8 @@ export function PlayerController() {
   const previousPosition = useRef(new tjs.Vector3(0, 0.05, 0));
 
   const cameraMovement = useRef(new tjs.Vector3());
+
+  const networkTimer = useRef(0);
 
   // Init Rapier character controller.
   useEffect(() => {
@@ -136,6 +139,18 @@ export function PlayerController() {
 
     // Follow player
     player.current.getWorldPosition(cameraMovement.current);
+    networkTimer.current += delta;
+
+    if (networkTimer.current >= 1 / 20) {
+      networkTimer.current %= 1 / 20;
+      const position = body.current.translation();
+      sendMovement({
+        x: position.x,
+        y: position.y,
+        z: position.z,
+        rotation: player.current.rotation.y,
+      });
+    }
 
     cameraMovement.current.sub(previousPosition.current);
 
