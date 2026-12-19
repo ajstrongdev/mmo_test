@@ -7,7 +7,7 @@ export function HUD() {
       <Hotbar />
       <div className=" pointer-events-auto absolute top-8 left-1/2 flex -translate-x-1/2 gap-8 grid-cols-2">
         <Bar barType="Health" value={40} />
-        <Bar barType="EXP" value={2}/>
+        <Bar barType="EXP" value={2} />
       </div>
     </div>
   );
