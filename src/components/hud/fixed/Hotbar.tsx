@@ -4,7 +4,7 @@ const keys = ["1", "2", "3", "4", "5", "Q", "E", "R", "F", "T", "C", "V"];
 
 export function Hotbar() {
   return (
-    <div className="pointer-events-auto absolute bottom-8 left-1/2 flex -translate-x-1/2 gap-1">
+    <div className="flex gap-1">
       {keys.map((key) => (
         <Button
           key={key}

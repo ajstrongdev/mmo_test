@@ -16,7 +16,7 @@ export function Bar({ barType, value }: BarProps) {
     <div className="">
       <Progress
         value={value}
-        className="flex flex-col w-100 gap-1 [&_[data-slot=progress-track]]:h-5 [&_[data-slot=progress-track]]:rounded-full"
+        className="flex flex-col w-full gap-1 **:data-[slot=progress-track]:h-5 **:data-[slot=progress-track]:rounded-full"
       >
         <div className="flex w-full items-center justify-between">
           <ProgressLabel className="flex items-center justify-between">
