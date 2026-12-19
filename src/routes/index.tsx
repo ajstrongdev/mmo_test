@@ -9,6 +9,7 @@ import { HUD } from "#/components/hud/HUD";
 import { useEffect } from "react";
 import { connectToGameServer, disconnect } from "@/game_server/connection";
 import { OtherPlayers } from "@/components/game/OtherPlayers";
+import { WindowManager } from "#/components/hud/WindowManager";
 
 export const Route = createFileRoute("/")({
   ssr: false,
@@ -93,6 +94,7 @@ function Game() {
           </Suspense>
         </Canvas>
         <HUD />
+        <WindowManager />
       </KeyboardControls>
     </div>
   );
